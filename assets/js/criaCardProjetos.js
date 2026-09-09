@@ -15,19 +15,19 @@ let dataProjetos = [
         "link": "https://informern.com.br/"
     },
     {
+        "titulo": "Painel Administrativo",
+        "descricao": "Gerência de conteúdo dinâmico do site através de painel administrativo.",
+        "companhia": "Projeto Freelancer",
+        "tecnologias": ["PHP", "Laravel", "FilamentPHP", "MySQL"],
+        "imagem": "./assets/img/adm filament.png"
+    },
+    {
         "titulo": "Tindog App",
         "descricao": "Landing-page para apresentar app de par romântico para PET.",
         "companhia": "Projeto Pessoal",
         "tecnologias": ["HTML", "CSS", "JavaScript"],
         "imagem": "./assets/img/post tindog.png",
         "link": "https://wancarvalho.github.io/tin-dog/"
-    },
-    {
-        "titulo": "Painel Administrativo",
-        "descricao": "Gerência de conteúdo dinâmico do site através de painel administrativo.",
-        "companhia": "InformeRN Blog, Site OAB RN, Site Hotel Ocean Palace...",
-        "tecnologias": ["PHP", "Laravel", "FilamentPHP", "MySQL"],
-        "imagem": "./assets/img/adm filament.png"
     }
 ];
 
@@ -35,18 +35,17 @@ let dataProjetos = [
 function criarCard(info) {
     const pathImg = info.imagem || './assets/img/default.png';
 
-    const empresaLink = 
+    const empresaLink =
         `<span class="card-text text-start">${info.companhia}</span>`;
 
     // Criar os badges de tecnologias
-    const tecnologiasHtml = info.tecnologias.map(tecnologia => 
+    const tecnologiasHtml = info.tecnologias.map(tecnologia =>
         `<span class="badge text-bg-secondary">${tecnologia}</span>`
     ).join(' ');
 
-    // Condicional para exibir o título como link, se o link existir
-    const tituloHtml = info.link ? 
-        `<a href="${info.link}" target="_blank" class="card-title">${info.titulo}</a>` : 
-        `<h5 class="card-title">${info.titulo}</h5>`;
+    const tituloHtml = `<h5 class="card-title">${info.titulo}</h5>`;
+
+    const botaoAcesseProjeto = info.link ? `<a class="btn btn-outline-primary btn-sm project-link" href="${info.link}" target="_blank" rel="noopener noreferrer">Acesse o Projeto</a>` : '';
 
     // Criar o HTML do card
     const cardHtml = `
@@ -62,6 +61,9 @@ function criarCard(info) {
             </div>
             <div class="card-footer">
                 <small class="text-body-secondary">${empresaLink}</small>
+            </div>
+            <div class="card-footer">
+                ${botaoAcesseProjeto}
             </div>
         </div>
     </div>

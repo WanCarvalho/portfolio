@@ -484,3 +484,23 @@ img {
         margin-right: auto;
     }
 }
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.project-link i {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.project-link:hover i {
+    transform: translate(2px, -2px);
+}
