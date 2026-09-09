@@ -10,7 +10,7 @@ let dataProjetos = [
         "titulo": "Informe RN Blog",
         "descricao": "Blog de notícias desenvolvido sob medida.",
         "companhia": "Projeto Freelancer",
-        "tecnologias": ["Laravel", "FilamentPHP", "PostgreSQL"],
+        "tecnologias": ["PHP", "Laravel", "FilamentPHP", "PostgreSQL"],
         "imagem": "./assets/img/informern.png",
         "link": "https://informern.com.br/"
     },
@@ -21,6 +21,13 @@ let dataProjetos = [
         "tecnologias": ["HTML", "CSS", "JavaScript"],
         "imagem": "./assets/img/post tindog.png",
         "link": "https://wancarvalho.github.io/tin-dog/"
+    },
+    {
+        "titulo": "Painel Administrativo",
+        "descricao": "Gerência de conteúdo dinâmico do site através de painel administrativo.",
+        "companhia": "InformeRN Blog, Site OAB RN, Site Hotel Ocean Palace...",
+        "tecnologias": ["PHP", "Laravel", "FilamentPHP", "MySQL"],
+        "imagem": "./assets/img/adm filament.png"
     }
 ];
 
