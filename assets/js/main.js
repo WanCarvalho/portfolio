@@ -1,59 +1,80 @@
-/* MENU SHOW */
-const showMenu = (toggleId, navId) => {
-    const toggle = document.getElementById(toggleId);
-    const nav = document.getElementById(navId);
+(() => {
+    'use strict';
 
-    if (toggle && nav) {
-        toggle.addEventListener('click', () => {
-            nav.classList.toggle('show');
+    document.documentElement.classList.add('js');
+
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    const links = document.querySelectorAll('.nav__link');
+    const mobile = window.matchMedia('(max-width: 600px)');
+
+    function setMenu(open) {
+        if (!toggle || !menu) return;
+        menu.classList.toggle('show', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    links.forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.nav')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            toggle.focus();
+        }
+    });
+    // Close the menu after keyboard focus leaves it, and reset it when resizing.
+    menu?.addEventListener('focusout', (event) => {
+        if (mobile.matches && !menu.contains(event.relatedTarget) && event.relatedTarget !== toggle) setMenu(false);
+    });
+    mobile.addEventListener('change', () => setMenu(false));
+
+    const sections = [...document.querySelectorAll('main > section[id]')];
+    let scrollPending = false;
+    function updateActiveLink() {
+        const offset = (document.querySelector('.header')?.offsetHeight || 88) + 90;
+        let current = sections[0]?.id;
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= offset) current = section.id;
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
+        links.forEach((link) => {
+            const active = link.getAttribute('href') === `#${current}`;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+        scrollPending = false;
+    }
+    window.addEventListener('scroll', () => {
+        if (scrollPending) return;
+        scrollPending = true;
+        window.requestAnimationFrame(updateActiveLink);
+    }, { passive: true });
+    window.addEventListener('resize', updateActiveLink);
+    window.addEventListener('load', updateActiveLink);
+    updateActiveLink();
+
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    const copy = document.getElementById('copy-email');
+    const status = document.getElementById('copy-status');
+    if (copy && status && navigator.clipboard?.writeText && window.isSecureContext) {
+        copy.hidden = false;
+        copy.addEventListener('click', async () => {
+            copy.disabled = true;
+            try {
+                await navigator.clipboard.writeText('wandersoncarvalho.1501@gmail.com');
+                status.textContent = 'E-mail copiado. Vamos conversar!';
+            } catch {
+                status.textContent = 'Não foi possível copiar. Selecione o endereço ou clique para enviar um e-mail.';
+            } finally {
+                copy.disabled = false;
+            }
         });
     }
-}
-
-showMenu('nav-toggle', 'nav-menu');
-
-/* ACTIVE AND REMOVE MENU */
-const navLink = document.querySelectorAll('.nav__link');
-
-function linkAction() {
-    //Active link
-    navLink.forEach(n => n.classList.remove('active'));
-    this.classList.add('active');
-
-    //Remove menu mobile
-    const navMenu = document.getElementById('nav-menu');
-    navMenu.classList.remove('show');
-}
-
-navLink.forEach(n => n.addEventListener('click', linkAction));
-
-/* SCROLL REVEAL ANIMATION */
-const sr = ScrollReveal({
-    origin: 'top',
-    distance: '80px',
-    duration: 2000,
-    reset: true
-})
-
-/* SCROLL HOME */
-sr.reveal('.home__title', {});
-sr.reveal('.button', { delay: 200 });
-sr.reveal('.home__img', { delay: 400 });
-sr.reveal('.home__social-icon', { interval: 200 });
-
-/* SCROLL ABOUT */
-sr.reveal('.about__img', {});
-sr.reveal('.about__subtitle', { delay: 200 });
-sr.reveal('.about__text', { delay: 400 });
-
-/* SCROLL SKILLS */
-sr.reveal('.skills__subtitle', {});
-sr.reveal('.skills__text', { delay: 200 });
-sr.reveal('.skills__data', { interval: 200 });
-sr.reveal('.skills__img', { delay: 400 });
-
-/* SCROLL WORK */
-sr.reveal('.work__img', { interval: 200 });
-
-/* SCROLL CONTACT */
-sr.reveal('.contact__input', { interval: 200 });
+})();

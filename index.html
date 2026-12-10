@@ -1,138 +1,240 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- BOOTSTRAP -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-    <!-- CSS -->
+    <meta name="description"
+        content="Portfólio de Wanderson Carvalho, desenvolvedor back-end com experiência full stack. Conheça projetos em PHP, Laravel, JavaScript e bancos de dados SQL.">
+    <meta name="theme-color" content="#f7f8f4">
+    <title>Wanderson Carvalho — Desenvolvedor Back-end</title>
+    <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./assets/css/styles.css">
-
-    <link rel='stylesheet prefetch' href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600'>
-
-    <!-- BOX ICONS -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-
-    <title>Wanderson Carvalho</title>
+    <script src="./assets/js/criaCardProjetos.js" defer></script>
+    <script src="./assets/js/criaCardExperiencias.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
 </head>
 
 <body>
-    <!-- HEADER -->
-    <header class="l-header">
-        <nav class="nav bd-grid">
-            <div>
-                <a href="#" class="nav__logo">Wanderson Carvalho</a>
-            </div>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="icon-external" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M7 7h10v10" />
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+            <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18" />
+        </symbol>
+        <symbol id="icon-copy" viewBox="0 0 24 24">
+            <rect x="8" y="8" width="12" height="12" rx="2" />
+            <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" />
+        </symbol>
+        <symbol id="icon-github" viewBox="0 0 24 24">
+            <path
+                d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.7-1.6 6.7-7.3a5.7 5.7 0 0 0-1.5-4A5.3 5.3 0 0 0 19 .1S17.8-.3 15 1.6a14 14 0 0 0-6 0C6.2-.3 5 .1 5 .1a5.3 5.3 0 0 0-.2 3.9 5.7 5.7 0 0 0-1.5 4c0 5.7 3.4 6.9 6.7 7.3A3.5 3.5 0 0 0 9 18v4"
+                transform="translate(1 1) scale(.9)" />
+        </symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
+        </symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24">
+            <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+            <circle cx="12" cy="10" r="2" />
+        </symbol>
+    </svg>
 
+    <header class="header">
+        <nav class="nav container" aria-label="Navegação principal">
+            <a class="brand" href="#home" aria-label="Wanderson Carvalho, início"><span
+                    class="brand__mark">w<span>.</span></span><span>Wanderson Carvalho</span></a>
+            <button class="nav__toggle" id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false"
+                aria-label="Abrir menu"><span></span><span></span></button>
             <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#home" class="nav__link active">Início</a></li>
-                    <!-- <li class="nav__item"><a href="#experiences" class="nav__link">Experiências</a></li> -->
-                    <li class="nav__item"><a href="#work" class="nav__link">Projetos</a></li>
-                    <li class="nav__item"><a href="#contact" class="nav__link">Contato</a></li>
-                </ul>
-            </div>
-
-            <div class="nav__toggle" id="nav-toggle">
-                <i class='bx bx-menu'></i>
+                <a class="nav__link active" href="#home" aria-current="location">Início</a>
+                <a class="nav__link" href="#work">Projetos</a>
+                <a class="nav__link" href="#about">Sobre</a>
+                <a class="nav__link nav__contact" href="#contact">Vamos conversar <svg class="icon" aria-hidden="true">
+                        <use href="#icon-external" />
+                    </svg></a>
             </div>
         </nav>
     </header>
 
-    <main class="l-main">
-        <!-- HOME -->
-        <section class="home bd-grid" id="home">
-            <div class="home__data">
-                <div class="col-12">
-                    <h1 class="home__title"><span class="home__title-color">Wanderson Carvalho<br></span>
-                        &lt;Desenvolvedor Back-end&frasl;&#62;
-                    </h1>
-                    <p class="about__text">
-                        Focado em transformar ideias em realidade digital. Com experiência FullStack, utilizo tecnologias como HTML5, CSS3, JavaScript, Laravel (PHP) e SQL para
-                        criar soluções digitais.
-                    </p>
-                    <a href="#contact" class="button mt-4">Contato</a>
+    <main id="main">
+        <section class="hero container" id="home" aria-labelledby="hero-title">
+            <div class="hero__content">
+                <p class="eyebrow"><span class="status-dot"></span> DESENVOLVEDOR BACK-END · FULL STACK</p>
+                <h1 id="hero-title">Boas ideias.<br>Código sólido.<br><span>Soluções reais.</span></h1>
+                <p class="hero__description">Olá, sou <strong>Wanderson Carvalho.</strong> Transformo ideias em
+                    aplicações web, conectando um back-end bem construído a experiências que fazem sentido.</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#work">Conheça meus projetos <svg class="icon"
+                            aria-hidden="true">
+                            <use href="#icon-arrow" />
+                        </svg></a>
+                    <a class="text-link" href="https://github.com/wancarvalho" target="_blank"
+                        rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true">
+                            <use href="#icon-external" />
+                        </svg><span class="sr-only"> (abre em nova aba)</span></a>
+                </div>
+                <div class="hero__location"><svg class="icon" aria-hidden="true">
+                        <use href="#icon-pin" />
+                    </svg> Natal, RN · Brasil <span class="hero__location-line"></span> Código com propósito.</div>
+            </div>
+            <div class="hero__visual" aria-label="Especialidades: PHP, Laravel e SQL">
+                <div class="code-window">
+                    <div class="code-window__bar"><span
+                            class="window-dots"><i></i><i></i><i></i></span><span>about-me.php</span><svg class="icon"
+                            aria-hidden="true">
+                            <use href="#icon-code" />
+                        </svg></div>
+                    <div class="code-window__body" aria-hidden="true">
+                        <div class="code-line"><span>01</span><code><b>&lt;?php</b></code></div>
+                        <div class="code-line"><span>02</span><code></code></div>
+                        <div class="code-line"><span>03</span><code><b>class</b> <em>Developer</em></code></div>
+                        <div class="code-line"><span>04</span><code>{</code></div>
+                        <div class="code-line"><span>05</span><code>  <b>public string</b> $name =</code></div>
+                        <div class="code-line"><span>06</span><code>    <q>Wanderson Carvalho</q>;</code></div>
+                        <div class="code-line"><span>07</span><code></code></div>
+                        <div class="code-line"><span>08</span><code>  <b>public array</b> $stack = [</code></div>
+                        <div class="code-line"><span>09</span><code>    <q>Java</q>, <q>Spring Boot</q>, <q>PHP</q>, <q>Laravel</q>, <q>SQL</q></code>
+                        </div>
+                        <div class="code-line"><span>10</span><code>  ];</code></div>
+                        <div class="code-line"><span>11</span><code>}</code></div>
+                    </div>
+                    <div class="code-window__footer"><span><span class="status-dot"></span> Construindo
+                            soluções</span><span>PHP</span></div>
+                </div>
+                <div class="hero__note"><span class="hero__note-icon"><svg class="icon" aria-hidden="true">
+                            <use href="#icon-code" />
+                        </svg></span><span><strong>Do banco de dados à interface.</strong><small>Cuidado em cada etapa
+                            do desenvolvimento.</small></span></div>
+                <span class="visual-caption">LÓGICA + CRIATIVIDADE + CAFÉ</span>
+            </div>
+        </section>
+
+        <div class="stack-strip">
+            <div class="container stack-strip__inner"><span>MINHA STACK</span>
+                <ul aria-label="Tecnologias">
+                    <li>Java</li>
+                    <li>Spring Boot</li>
+                    <li>PHP</li>
+                    <li>Laravel</li>
+                    <li>JavaScript</li>
+                    <li>PostgreSQL</li>
+                    <li>MySQL</li>
+                    <li>FilamentPHP</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="work section container" id="work" aria-labelledby="work-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / PROJETOS SELECIONADOS</p>
+                    <h2 id="work-title">Ideias que viraram <span>projetos.</span></h2>
+                </div>
+                <p>Uma seleção do que venho construindo.<br> Do sistema de gestão à experiência na web.</p>
+            </div>
+            <div class="work__toolbar">
+                <div class="filters" role="group" aria-label="Filtrar projetos"><button type="button"
+                        class="filter active" data-filter="all" aria-pressed="true">Todos
+                        <span>06</span></button><button type="button" class="filter" data-filter="web"
+                        aria-pressed="false">Aplicações web</button><button type="button" class="filter"
+                        data-filter="frontend" aria-pressed="false">Front-end</button></div>
+                <p class="project-count" id="project-count" role="status" aria-live="polite">6 projetos</p>
+            </div>
+            <div class="project-grid" id="card-projetos-container"></div>
+            <noscript>
+                <p class="noscript-message">Ative o JavaScript para explorar os projetos. Você também pode conhecer meu
+                    trabalho no <a href="https://github.com/wancarvalho">GitHub</a>.</p>
+            </noscript>
+            <a class="work__github text-link" href="https://github.com/wancarvalho" target="_blank"
+                rel="noopener noreferrer"><svg class="icon" aria-hidden="true">
+                    <use href="#icon-github" />
+                </svg> Mais código e experimentos no GitHub <svg class="icon" aria-hidden="true">
+                    <use href="#icon-external" />
+                </svg><span class="sr-only"> (abre em nova aba)</span></a>
+        </section>
+
+        <section class="about section" id="about" aria-labelledby="about-title">
+            <div class="container about__grid">
+                <div class="about__intro">
+                    <p class="eyebrow">02 / UM POUCO SOBRE MIM</p>
+                    <h2 id="about-title">Por trás do código,<br><span>alguém que resolve.</span></h2>
+                    <div class="about__person"><img src="./assets/img/profile-pic.png" width="80" height="80"
+                            alt="Wanderson Carvalho" loading="lazy">
+                        <div><strong>Wanderson Carvalho</strong><span>Desenvolvedor Back-end</span><small>Natal, Rio
+                                Grande do Norte</small></div>
+                    </div>
+                    <p>Meu foco é criar soluções web com PHP, Laravel e bancos de dados SQL. A experiência full stack me
+                        ajuda a enxergar o produto por inteiro: da estrutura dos dados à interação de quem usa.</p>
+                    <p>Já participei de projetos de gestão, plataformas de conteúdo e aplicações sob medida. Gosto de
+                        transformar problemas em soluções claras, funcionais e bem construídas.</p><a class="text-link"
+                        href="https://www.linkedin.com/in/wancarvalho/" target="_blank"
+                        rel="noopener noreferrer">Conheça meu perfil no LinkedIn <svg class="icon" aria-hidden="true">
+                            <use href="#icon-external" />
+                        </svg><span class="sr-only"> (abre em nova aba)</span></a>
+                </div>
+                <div class="experience">
+                    <h3>Trajetória profissional <svg class="icon" aria-hidden="true">
+                            <use href="#icon-code" />
+                        </svg></h3>
+                    <div id="card-experiencias-container"></div>
                 </div>
             </div>
         </section>
 
-        <!-- PROFISSIONAL EXPERIENCES -->
-        <!-- <section id="experiences">
-            <h2 class="section-title">Experiências Profissionais</h2>
-            <div id="card-experiencias-container">
-                experiencias carregadas aqui...
-            </div>
-        </section> -->
-
-        <!-- WORK -->
-        <section class="work section" id="work">
-            <h2 class="section-title">Projetos</h2>
-
-            <div id="card-projetos-container" class="row row-cols-1 row-cols-md-3 m-4 g-4">
-                <!-- projetos carregados aqui... -->
+        <section class="contact section container" id="contact" aria-labelledby="contact-title">
+            <div class="contact__panel">
+                <div class="contact__copy">
+                    <p class="eyebrow">03 / VAMOS CONVERSAR</p>
+                    <h2 id="contact-title">Seu próximo projeto<br>pode começar <span>aqui.</span></h2>
+                    <p>Tem uma ideia, uma oportunidade ou quer trocar experiências?<br> Será um prazer conhecer o que
+                        você tem em mente.</p><a class="button button--lime"
+                        href="mailto:wandersoncarvalho.1501@gmail.com">Vamos tirar uma ideia do papel <svg class="icon"
+                            aria-hidden="true">
+                            <use href="#icon-external" />
+                        </svg></a>
+                </div>
+                <div class="contact__channels"><span class="contact__label">PREFERE UM CONTATO DIRETO?</span>
+                    <div class="contact__email-row"><a class="contact__email"
+                            href="mailto:wandersoncarvalho.1501@gmail.com">wandersoncarvalho.1501@gmail.com</a><button
+                            class="copy-button" id="copy-email" type="button" aria-label="Copiar endereço de e-mail"
+                            hidden><svg class="icon" aria-hidden="true">
+                                <use href="#icon-copy" />
+                            </svg></button></div>
+                    <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+                    <div class="contact__social"><a href="https://www.linkedin.com/in/wancarvalho/" target="_blank"
+                            rel="noopener noreferrer"><svg class="icon" aria-hidden="true">
+                                <use href="#icon-linkedin" />
+                            </svg> LinkedIn <svg class="icon" aria-hidden="true">
+                                <use href="#icon-external" />
+                            </svg><span class="sr-only"> (abre em nova aba)</span></a><a
+                            href="https://github.com/wancarvalho" target="_blank" rel="noopener noreferrer"><svg
+                                class="icon" aria-hidden="true">
+                                <use href="#icon-github" />
+                            </svg> GitHub <svg class="icon" aria-hidden="true">
+                                <use href="#icon-external" />
+                            </svg><span class="sr-only"> (abre em nova aba)</span></a></div>
+                </div>
             </div>
         </section>
-
-        <!-- CONTACT -->
-        <section class="contact section contact__container" id="contact">
-            <h2 class="section-title">Contato</h2>
-
-            <p>Se você tiver alguma pergunta, sugestão ou estiver interessado em colaborar,
-                ficarei feliz em ouvir de
-                você. <br>Sinta-se à vontade para entrar em contato por meio dos seguintes canais:</p>
-
-            <br>
-
-            <h4 class="contact__email">E-mail: <i style="font-weight: 100;">wandersoncarvalho.1501@gmail.com</i></h4>
-
-            <div class="contact__social">
-                <a href="https://www.linkedin.com/in/wancarvalho/" class="contact__social-icon" target="_blank"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"
-                        style="fill: rgba(0, 0, 0, 1);">
-                        <path
-                            d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM8.339 18.337H5.667v-8.59h2.672v8.59zM7.003 8.574a1.548 1.548 0 1 1 0-3.096 1.548 1.548 0 0 1 0 3.096zm11.335 9.763h-2.669V14.16c0-.996-.018-2.277-1.388-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248h-2.667v-8.59h2.56v1.174h.037c.355-.675 1.227-1.387 2.524-1.387 2.704 0 3.203 1.778 3.203 4.092v4.71z">
-                        </path>
-                    </svg></a>
-
-                <a href="https://github.com/wancarvalho" class="contact__social-icon" target="_blank"><svg
-                        xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24"
-                        style="fill: rgba(0, 0, 0, 1);">
-                        <path fill-rule="evenodd" clip-rule="evenodd"
-                            d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336 9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z">
-                        </path>
-                    </svg></a>
-            </div>
-
-            <p>Estou disponível para discutir oportunidades de trabalho, projetos colaborativos ou apenas para
-                trocar<br>
-                ideias sobre as últimas tendências e tecnologias. Não hesite em me contatar, estou ansioso para
-                ouvir
-                de você!</p>
-
-        </section>
-
     </main>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p class="footer__title">Wanderson Carvalho</p>
+    <footer class="footer container"><a class="brand" href="#home"><span
+                class="brand__mark">w<span>.</span></span><span>Wanderson Carvalho</span></a>
+        <p>© <span id="year">2026</span> · Feito com cuidado, do início ao deploy.</p><a class="text-link"
+            href="#home">Voltar ao topo <span aria-hidden="true">↑</span></a>
     </footer>
 
-    <!-- SCROLL REVEAL -->
-    <script src="https://unpkg.com/scrollreveal"></script>
-
-    <!-- MAIN JS -->
-    <script src="./assets/js/main.js"></script>
-
-    <!-- SCRIPT PARA CARREGAR CARDS DE EXPERIENCIAS -->
-    <script src="./assets/js/criaCardExperiencias.js"></script>
-
-    <!-- SCRIPT PARA CARREGAR CARDS DE PROJETOS -->
-    <script src="./assets/js/criaCardProjetos.js"></script>
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+        <div class="dialog__toolbar"><span>POR DENTRO DO PROJETO</span><button class="dialog__close" type="button"
+                aria-label="Fechar detalhes do projeto">Fechar <span aria-hidden="true">×</span></button></div>
+        <div id="project-dialog-content"></div>
+    </dialog>
 </body>
 
 </html>
